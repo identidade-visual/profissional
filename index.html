@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>Proteja Sua Empresa Online</title>
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:#050505;
+  color:#fff;
+  overflow-x:hidden;
+}
+
+/* ========================= */
+/* ANIMAÇÕES */
+/* ========================= */
+
+@keyframes fadeInUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+  }
+
+  to{
+    opacity:1;
+  }
+}
+
+@keyframes pulseGlow{
+
+  0%{
+    box-shadow:0 0 15px rgba(0,255,136,0.3);
+  }
+
+  50%{
+    box-shadow:0 0 40px rgba(0,255,136,0.8);
+  }
+
+  100%{
+    box-shadow:0 0 15px rgba(0,255,136,0.3);
+  }
+}
+
+@keyframes floating{
+
+  0%{
+    transform:translateY(0px);
+  }
+
+  50%{
+    transform:translateY(-10px);
+  }
+
+  100%{
+    transform:translateY(0px);
+  }
+}
+
+/* ========================= */
+/* GERAL */
+/* ========================= */
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+section{
+  padding:100px 0;
+}
+
+.fade-scroll{
+  opacity:0;
+  transform:translateY(50px);
+  transition:all 1s ease;
+}
+
+.fade-scroll.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* ========================= */
+/* HEADER */
+/* ========================= */
+
+header{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+
+  background:
+  radial-gradient(circle at top, rgba(0,255,120,0.15), transparent 40%),
+  #050505;
+}
+
+header::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background:rgba(0,255,136,0.06);
+  border-radius:50%;
+  filter:blur(120px);
+  top:-200px;
+  right:-150px;
+}
+
+.hero{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:60px;
+  flex-wrap:wrap;
+  z-index:2;
+}
+
+.hero-text{
+  flex:1;
+  min-width:300px;
+  animation:fadeInUp 1.2s ease;
+}
+
+.hero-text h1{
+  font-size:4rem;
+  line-height:1.1;
+  margin-bottom:25px;
+}
+
+.hero-text h1 span{
+  color:#00ff88;
+  text-shadow:0 0 15px #00ff88;
+}
+
+.hero-text p{
+  font-size:1.2rem;
+  line-height:1.9;
+  color:#d0d0d0;
+  margin-bottom:35px;
+}
+
+.hero-image{
+  flex:1;
+  min-width:320px;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  animation:fadeIn 2s ease;
+}
+
+.hero-image img{
+  width:100%;
+  max-width:550px;
+  border-radius:25px;
+  box-shadow:0 0 40px rgba(0,255,136,0.25);
+  animation:floating 5s ease-in-out infinite;
+  transition:0.4s;
+}
+
+.hero-image img:hover{
+  transform:scale(1.03);
+  box-shadow:0 0 60px rgba(0,255,136,0.45);
+}
+
+/* ========================= */
+/* BOTÕES */
+/* ========================= */
+
+.btn{
+  display:inline-block;
+  padding:18px 35px;
+  border-radius:14px;
+  background:#00ff88;
+  color:#000;
+  text-decoration:none;
+  font-weight:bold;
+  font-size:1rem;
+  transition:0.3s;
+  animation:pulseGlow 2s infinite;
+}
+
+.btn:hover{
+  transform:translateY(-5px);
+  box-shadow:0 0 45px rgba(0,255,136,0.9);
+}
+
+/* ========================= */
+/* TITULOS */
+/* ========================= */
+
+.section-title{
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.section-title h2{
+  font-size:2.8rem;
+  color:#00ff88;
+  margin-bottom:20px;
+}
+
+.section-title p{
+  color:#bdbdbd;
+  max-width:750px;
+  margin:auto;
+  line-height:1.8;
+  font-size:1.1rem;
+}
+
+/* ========================= */
+/* CARDS */
+/* ========================= */
+
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:25px;
+}
+
+.card{
+  background:#0c0c0c;
+  border:1px solid rgba(0,255,136,0.15);
+  border-radius:20px;
+  padding:35px;
+  transition:0.4s;
+  backdrop-filter:blur(10px);
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.02);
+  border-color:#00ff88;
+  box-shadow:0 0 30px rgba(0,255,136,0.2);
+}
+
+.card h3{
+  color:#00ff88;
+  margin-bottom:15px;
+  font-size:1.5rem;
+}
+
+.card p{
+  color:#cfcfcf;
+  line-height:1.9;
+}
+
+/* ========================= */
+/* PREÇO */
+/* ========================= */
+
+.price-box{
+  margin-top:70px;
+  background:linear-gradient(135deg,#00ff8815,#000);
+  border:1px solid rgba(0,255,136,0.2);
+  padding:50px;
+  border-radius:25px;
+  text-align:center;
+}
+
+.price-box h2{
+  color:#00ff88;
+  font-size:2.5rem;
+  margin-bottom:20px;
+}
+
+.price-box p{
+  color:#d5d5d5;
+  font-size:1.1rem;
+  line-height:1.9;
+  margin-bottom:25px;
+}
+
+.price{
+  font-size:4rem;
+  font-weight:bold;
+  color:#00ff88;
+  text-shadow:0 0 20px rgba(0,255,136,0.6);
+  margin-bottom:20px;
+}
+
+/* ========================= */
+/* HIGHLIGHT */
+/* ========================= */
+
+.highlight{
+  background:
+  linear-gradient(135deg,#00ff8810,#000);
+  border-top:1px solid rgba(0,255,136,0.15);
+  border-bottom:1px solid rgba(0,255,136,0.15);
+}
+
+.highlight-content{
+  text-align:center;
+  max-width:900px;
+  margin:auto;
+}
+
+.highlight-content h2{
+  font-size:3rem;
+  margin-bottom:25px;
+  color:#00ff88;
+}
+
+.highlight-content p{
+  font-size:1.2rem;
+  line-height:2;
+  color:#d7d7d7;
+  margin-bottom:35px;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+footer{
+  padding:40px 20px;
+  text-align:center;
+  border-top:1px solid rgba(255,255,255,0.08);
+  color:#999;
+  background:#050505;
+}
+
+/* ========================= */
+/* RESPONSIVO */
+/* ========================= */
+
+@media(max-width:768px){
+
+  .hero{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .hero-text h1{
+    font-size:2.6rem;
+  }
+
+  .hero-text p{
+    font-size:1rem;
+  }
+
+  .highlight-content h2{
+    font-size:2.1rem;
+  }
+
+  .price{
+    font-size:3rem;
+  }
+
+  .price-box{
+    padding:35px 25px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="container hero">
+
+    <div class="hero-text">
+
+      <h1>
+        Proteja o <span>Nome</span> da Sua Empresa na Internet
+      </h1>
+
+      <p>
+        Sua empresa MEI precisa de identidade digital profissional.
+        Nós ajudamos você a registrar seu domínio .com ou .com.br,
+        criar seu e-mail profissional e proteger o nome da sua marca
+        antes que outra pessoa compre.
+      </p>
+
+      <a href="https://pagamento.registrocnpjbr.online/checkout?product=5749a27a-4e2c-11f1-a1eb-46da4690ad53" class="btn" target="_blank">
+        CLIQUE AQUI PARA ADQUIRIR NOSSA ASSESSORIA
+      </a>
+
+    </div>
+
+    <div class="hero-image">
+
+      <img src="SUA-LOGO.png" alt="Logo WWW">
+
+    </div>
+
+  </div>
+
+</header>
+
+<section class="fade-scroll">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Por Que Isso é Importante?</h2>
+
+      <p>
+        Muitas empresas recém abertas perdem o domínio e o nome digital
+        porque deixam para depois o registro online da marca.
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>Domínio Próprio</h3>
+
+        <p>
+          Garanta o nome da sua empresa com domínio .com ou .com.br
+          antes que outra pessoa registre.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Email Profissional</h3>
+
+        <p>
+          Tenha um email como contato@suaempresa.com.br
+          e transmita muito mais confiança aos seus clientes.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Proteção da Marca</h3>
+
+        <p>
+          Evite problemas futuros protegendo sua identidade virtual
+          e fortalecendo sua presença online.
+        </p>
+
+      </div>
+
+    </div>
+
+    <div class="price-box fade-scroll">
+
+      <h2>Assessoria Completa Para Seu MEI</h2>
+
+      <p>
+        Receba suporte para registrar seu domínio,
+        proteger o nome da sua empresa,
+        criar identidade digital profissional
+        e garantir mais segurança para seu negócio.
+      </p>
+
+      <div class="price">
+        R$75,99
+      </div>
+
+      <p>
+        Pagamento único para adquirir nossa assessoria completa.
+      </p>
+
+      <a href="https://pagamento.registrocnpjbr.online/checkout?product=5749a27a-4e2c-11f1-a1eb-46da4690ad53" class="btn" target="_blank">
+        QUERO ADQUIRIR AGORA
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- ========================= -->
+<!-- ENTREGA DO E-BOOK -->
+<!-- ========================= -->
+
+<section class="fade-scroll">
+
+  <div class="container">
+
+    <div class="section-title">
+
+      <h2>Como Você Recebe o Material</h2>
+
+      <p>
+        Após a confirmação do pagamento, o E-book completo com todas as
+        informações de assessoria, suporte para registro de nomes comerciais,
+        domínios (.com e .com.br) e criação de e-mail profissional
+        será encaminhado automaticamente para o endereço de e-mail informado na compra.
+      </p>
+
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+
+        <h3>Entrega Automática</h3>
+
+        <p>
+          O material digital é enviado diretamente para seu e-mail
+          após a aprovação do pagamento.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>E-book Completo</h3>
+
+        <p>
+          Você receberá um guia com orientações sobre registro de domínio,
+          proteção do nome comercial e configuração de e-mail profissional.
+        </p>
+
+      </div>
+
+      <div class="card">
+
+        <h3>Suporte e Assessoria</h3>
+
+        <p>
+          Além do conteúdo do E-book, você terá acesso às informações
+          necessárias para organizar sua identidade digital empresarial.
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="highlight fade-scroll">
+
+  <div class="container highlight-content">
+
+    <h2>
+      Sua Empresa Precisa Existir Também no Digital
+    </h2>
+
+    <p>
+      Hoje não basta apenas abrir um MEI.
+      Sua empresa precisa ter presença online,
+      credibilidade, segurança e identidade própria.
+      Nós mostramos todo o processo para você registrar,
+      organizar e proteger sua marca na internet.
+    </p>
+
+    <a href="https://pagamento.registrocnpjbr.online/checkout?product=5749a27a-4e2c-11f1-a1eb-46da4690ad53" class="btn" target="_blank">
+      QUERO PROTEGER MINHA EMPRESA
+    </a>
+
+  </div>
+
+</section>
+
+<footer>
+  © 2026 - Assessoria para Empresas MEI | Proteção Digital & Identidade Online
+</footer>
+
+<script>
+
+const fadeElements = document.querySelectorAll('.fade-scroll');
+
+const observer = new IntersectionObserver((entries) => {
+
+  entries.forEach((entry) => {
+
+    if(entry.isIntersecting){
+      entry.target.classList.add('active');
+    }else{
+      entry.target.classList.remove('active');
+    }
+
+  });
+
+}, {
+  threshold:0.2
+});
+
+fadeElements.forEach((el) => observer.observe(el));
+
+</script>
+
+</body>
+</html>
